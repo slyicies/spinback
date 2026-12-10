@@ -78,3 +78,7 @@ crashlytics-build.properties
 /Assets/Wingman
 Assets/Wingman.meta
 /Build 1
+
+# macOS metadata
+.DS_Store
+.DS_Store.meta
