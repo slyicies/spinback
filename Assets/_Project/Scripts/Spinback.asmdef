@@ -10,7 +10,8 @@
         "Minis",
         "InspectorEnhancements.Runtime",
         "QuickOutline",
-        "ProceduralUIImage"
+        "ProceduralUIImage",
+        "DOTween.Modules"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
