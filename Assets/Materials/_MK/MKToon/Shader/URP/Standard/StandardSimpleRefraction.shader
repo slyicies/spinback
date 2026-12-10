@@ -1,4 +1,4 @@
-﻿//////////////////////////////////////////////////////
+//////////////////////////////////////////////////////
 // MK Toon URP Standard Simple + Refraction			//
 //					                                //
 // Created by Michael Kremmel                       //
@@ -251,7 +251,7 @@ Shader "MK/Toon/URP/Standard/Simple + Refraction"
 			#endif
 
 			#if UNITY_VERSION >= 202220
-				#pragma multi_compile _ _FORWARD_PLUS
+				#pragma multi_compile _ _CLUSTER_LIGHT_LOOP
 				#pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
 				#if UNITY_VERSION >= 202310
 					#include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
@@ -272,7 +272,6 @@ Shader "MK/Toon/URP/Standard/Simple + Refraction"
 
 			#pragma multi_compile_instancing
 			#pragma instancing_options renderinglayer
-			#pragma multi_compile __ DOTS_INSTANCING_ON
 
 			#define MK_URP
 			#define MK_REFRACTION
@@ -376,7 +375,7 @@ Shader "MK/Toon/URP/Standard/Simple + Refraction"
 			#endif
 
 			#if UNITY_VERSION >= 202220
-				#pragma multi_compile _ _FORWARD_PLUS
+				#pragma multi_compile _ _CLUSTER_LIGHT_LOOP
 				#pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
 				#if UNITY_VERSION >= 202310
 					#include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
@@ -397,7 +396,6 @@ Shader "MK/Toon/URP/Standard/Simple + Refraction"
 
 			#pragma multi_compile_instancing
 			#pragma instancing_options renderinglayer
-			#pragma multi_compile __ DOTS_INSTANCING_ON
 
 			#define MK_URP
 			#define MK_REFRACTION
@@ -450,7 +448,6 @@ Shader "MK/Toon/URP/Standard/Simple + Refraction"
 			#pragma fragment ShadowCasterFrag
 
 			#pragma multi_compile_instancing
-			#pragma multi_compile __ DOTS_INSTANCING_ON
 
 			#define MK_URP
 			#define MK_SIMPLE
@@ -526,7 +523,6 @@ Shader "MK/Toon/URP/Standard/Simple + Refraction"
 			#endif
 
             #pragma multi_compile_instancing
-			#pragma multi_compile __ DOTS_INSTANCING_ON
 
 			#define MK_URP
 			#define MK_SIMPLE
@@ -572,7 +568,6 @@ Shader "MK/Toon/URP/Standard/Simple + Refraction"
 			#endif
 
             #pragma multi_compile_instancing
-			#pragma multi_compile __ DOTS_INSTANCING_ON
 
 			#define MK_URP
 			#define MK_SIMPLE
@@ -623,7 +618,9 @@ Shader "MK/Toon/URP/Standard/Simple + Refraction"
 			#define MK_SIMPLE
 			#define MK_STANDARD
 
-            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/ObjectMotionVectors.hlsl"
+            #include_with_pragmas "../../Lib/DotsInstancingSetup.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/MotionVectorsCommon.hlsl"
             #include "../../Lib/MotionVectors/Setup.hlsl"
             ENDHLSL
         }
@@ -771,7 +768,7 @@ Shader "MK/Toon/URP/Standard/Simple + Refraction"
 			#endif
 
 			#if UNITY_VERSION >= 202220
-				#pragma multi_compile _ _FORWARD_PLUS
+				#pragma multi_compile _ _CLUSTER_LIGHT_LOOP
 				#pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
 				#if UNITY_VERSION >= 202310
 					#include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
@@ -891,7 +888,7 @@ Shader "MK/Toon/URP/Standard/Simple + Refraction"
 			#endif
 
 			#if UNITY_VERSION >= 202220
-				#pragma multi_compile _ _FORWARD_PLUS
+				#pragma multi_compile _ _CLUSTER_LIGHT_LOOP
 				#pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
 				#if UNITY_VERSION >= 202310
 					#include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
@@ -1171,7 +1168,9 @@ Shader "MK/Toon/URP/Standard/Simple + Refraction"
 			#define MK_SIMPLE
 			#define MK_STANDARD
 
-            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/ObjectMotionVectors.hlsl"
+            #include_with_pragmas "../../Lib/DotsInstancingSetup.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/MotionVectorsCommon.hlsl"
             #include "../../Lib/MotionVectors/Setup.hlsl"
             ENDHLSL
         }
@@ -1655,7 +1654,9 @@ Shader "MK/Toon/URP/Standard/Simple + Refraction"
 			#define MK_SIMPLE
 			#define MK_STANDARD
 
-            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/ObjectMotionVectors.hlsl"
+            #include_with_pragmas "../../Lib/DotsInstancingSetup.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/MotionVectorsCommon.hlsl"
             #include "../../Lib/MotionVectors/Setup.hlsl"
             ENDHLSL
         }

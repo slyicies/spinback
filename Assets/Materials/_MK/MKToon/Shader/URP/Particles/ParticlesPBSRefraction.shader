@@ -1,4 +1,4 @@
-﻿//////////////////////////////////////////////////////
+//////////////////////////////////////////////////////
 // MK Toon URP Particles PBS + Refraction			//
 //					                                //
 // Created by Michael Kremmel                       //
@@ -324,7 +324,7 @@ Shader "MK/Toon/URP/Particles/Physically Based + Refraction"
 			#endif
 
 			#if UNITY_VERSION >= 202220
-				#pragma multi_compile _ _FORWARD_PLUS
+				#pragma multi_compile _ _CLUSTER_LIGHT_LOOP
 				#if UNITY_VERSION >= 202310
 					#include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
 				#else
@@ -467,7 +467,7 @@ Shader "MK/Toon/URP/Particles/Physically Based + Refraction"
 			#endif
 
 			#if UNITY_VERSION >= 202220
-				#pragma multi_compile _ _FORWARD_PLUS
+				#pragma multi_compile _ _CLUSTER_LIGHT_LOOP
 				#if UNITY_VERSION >= 202310
 					#include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
 				#else
@@ -756,7 +756,7 @@ Shader "MK/Toon/URP/Particles/Physically Based + Refraction"
 			#endif
 
 			#if UNITY_VERSION >= 202220
-				#pragma multi_compile _ _FORWARD_PLUS
+				#pragma multi_compile _ _CLUSTER_LIGHT_LOOP
 				#if UNITY_VERSION >= 202310
 					#include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
 				#else
@@ -894,7 +894,7 @@ Shader "MK/Toon/URP/Particles/Physically Based + Refraction"
 			#endif
 
 			#if UNITY_VERSION >= 202220
-				#pragma multi_compile _ _FORWARD_PLUS
+				#pragma multi_compile _ _CLUSTER_LIGHT_LOOP
 				#if UNITY_VERSION >= 202310
 					#include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
 				#else
@@ -1169,7 +1169,7 @@ Shader "MK/Toon/URP/Particles/Physically Based + Refraction"
 			#endif
 
 			#if UNITY_VERSION >= 202220
-				#pragma multi_compile _ _FORWARD_PLUS
+				#pragma multi_compile _ _CLUSTER_LIGHT_LOOP
 			#endif
 
 			#pragma fragmentoption ARB_precision_hint_fastest
@@ -1295,7 +1295,7 @@ Shader "MK/Toon/URP/Particles/Physically Based + Refraction"
 			#endif
 
 			#if UNITY_VERSION >= 202220
-				#pragma multi_compile _ _FORWARD_PLUS
+				#pragma multi_compile _ _CLUSTER_LIGHT_LOOP
 			#endif
 
 			#pragma fragmentoption ARB_precision_hint_fastest

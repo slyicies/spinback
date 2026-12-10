@@ -1,4 +1,4 @@
-﻿//////////////////////////////////////////////////////
+//////////////////////////////////////////////////////
 // MK Toon URP Standard PBS							//
 //					                                //
 // Created by Michael Kremmel                       //
@@ -294,7 +294,7 @@ Shader "MK/Toon/URP/Standard/Physically Based"
 			#endif
 
 			#if UNITY_VERSION >= 202220
-				#pragma multi_compile _ _FORWARD_PLUS
+				#pragma multi_compile _ _CLUSTER_LIGHT_LOOP
 				#pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
 				#if UNITY_VERSION >= 202310
 					#include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
@@ -430,7 +430,7 @@ Shader "MK/Toon/URP/Standard/Physically Based"
 			#endif
 
 			#if UNITY_VERSION >= 202220
-				#pragma multi_compile _ _FORWARD_PLUS
+				#pragma multi_compile _ _CLUSTER_LIGHT_LOOP
 				#pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
 				#if UNITY_VERSION >= 202310
 					#include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
@@ -679,7 +679,9 @@ Shader "MK/Toon/URP/Standard/Physically Based"
 			#define MK_PBS
 			#define MK_STANDARD
 
-			#include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/ObjectMotionVectors.hlsl"
+			#include_with_pragmas "../../Lib/DotsInstancingSetup.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/MotionVectorsCommon.hlsl"
             #include "../../Lib/MotionVectors/Setup.hlsl"
             ENDHLSL
         }
@@ -840,7 +842,7 @@ Shader "MK/Toon/URP/Standard/Physically Based"
 			#endif
 
 			#if UNITY_VERSION >= 202220
-				#pragma multi_compile _ _FORWARD_PLUS
+				#pragma multi_compile _ _CLUSTER_LIGHT_LOOP
 				#pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
 				#if UNITY_VERSION >= 202310
 					#include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
@@ -973,7 +975,7 @@ Shader "MK/Toon/URP/Standard/Physically Based"
 			#endif
 
 			#if UNITY_VERSION >= 202220
-				#pragma multi_compile _ _FORWARD_PLUS
+				#pragma multi_compile _ _CLUSTER_LIGHT_LOOP
 				#pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
 				#if UNITY_VERSION >= 202310
 					#include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
@@ -1220,7 +1222,9 @@ Shader "MK/Toon/URP/Standard/Physically Based"
 			#define MK_PBS
 			#define MK_STANDARD
 
-            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/ObjectMotionVectors.hlsl"
+            #include_with_pragmas "../../Lib/DotsInstancingSetup.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/MotionVectorsCommon.hlsl"
             #include "../../Lib/MotionVectors/Setup.hlsl"
             ENDHLSL
         }
@@ -1725,7 +1729,9 @@ Shader "MK/Toon/URP/Standard/Physically Based"
 			#define MK_PBS
 			#define MK_STANDARD
 
-            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/ObjectMotionVectors.hlsl"
+            #include_with_pragmas "../../Lib/DotsInstancingSetup.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/MotionVectorsCommon.hlsl"
             #include "../../Lib/MotionVectors/Setup.hlsl"
             ENDHLSL
         }

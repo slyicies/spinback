@@ -1,4 +1,4 @@
-﻿//////////////////////////////////////////////////////
+//////////////////////////////////////////////////////
 // MK Toon URP Standard Unlit						//
 //					                                //
 // Created by Michael Kremmel                       //
@@ -150,7 +150,6 @@ Shader "MK/Toon/URP/Standard/Unlit"
             #pragma multi_compile_fog
 			#pragma multi_compile_instancing
 			#pragma instancing_options renderinglayer
-			#pragma multi_compile __ DOTS_INSTANCING_ON
 
 			#define MK_URP
 			#define MK_UNLIT
@@ -219,7 +218,6 @@ Shader "MK/Toon/URP/Standard/Unlit"
             #pragma multi_compile_fog
 			#pragma multi_compile_instancing
 			#pragma instancing_options renderinglayer
-			#pragma multi_compile __ DOTS_INSTANCING_ON
 
 			#define MK_URP
 			#define MK_UNLIT
@@ -306,7 +304,6 @@ Shader "MK/Toon/URP/Standard/Unlit"
 			#endif
 
             #pragma multi_compile_instancing
-			#pragma multi_compile __ DOTS_INSTANCING_ON
 
 			#define MK_URP
 			#define MK_UNLIT
@@ -352,7 +349,6 @@ Shader "MK/Toon/URP/Standard/Unlit"
 			#endif
 
             #pragma multi_compile_instancing
-			#pragma multi_compile __ DOTS_INSTANCING_ON
 
 			#define MK_URP
 			#define MK_UNLIT
@@ -403,7 +399,9 @@ Shader "MK/Toon/URP/Standard/Unlit"
 			#define MK_UNLIT
 			#define MK_STANDARD
 
-            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/ObjectMotionVectors.hlsl"
+            #include_with_pragmas "../../Lib/DotsInstancingSetup.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/MotionVectorsCommon.hlsl"
             #include "../../Lib/MotionVectors/Setup.hlsl"
             ENDHLSL
         }
@@ -765,7 +763,9 @@ Shader "MK/Toon/URP/Standard/Unlit"
 			#define MK_UNLIT
 			#define MK_STANDARD
 
-            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/ObjectMotionVectors.hlsl"
+            #include_with_pragmas "../../Lib/DotsInstancingSetup.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/MotionVectorsCommon.hlsl"
             #include "../../Lib/MotionVectors/Setup.hlsl"
             ENDHLSL
         }
@@ -1102,7 +1102,9 @@ Shader "MK/Toon/URP/Standard/Unlit"
 			#define MK_UNLIT
 			#define MK_STANDARD
 
-            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/ObjectMotionVectors.hlsl"
+            #include_with_pragmas "../../Lib/DotsInstancingSetup.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/MotionVectorsCommon.hlsl"
             #include "../../Lib/MotionVectors/Setup.hlsl"
             ENDHLSL
         }

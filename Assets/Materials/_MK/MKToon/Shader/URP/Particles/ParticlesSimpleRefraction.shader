@@ -1,4 +1,4 @@
-﻿//////////////////////////////////////////////////////
+//////////////////////////////////////////////////////
 // MK Toon URP Particles Simple + Refraction		//
 //					                                //
 // Created by Michael Kremmel                       //
@@ -273,7 +273,7 @@ Shader "MK/Toon/URP/Particles/Simple + Refraction"
 				#else
 					#pragma multi_compile_fragment _ _WRITE_RENDERING_LAYERS
 				#endif
-				#pragma multi_compile _ _FORWARD_PLUS
+				#pragma multi_compile _ _CLUSTER_LIGHT_LOOP
 			#endif
 
 			#if UNITY_VERSION >= 202310
@@ -401,7 +401,7 @@ Shader "MK/Toon/URP/Particles/Simple + Refraction"
 				#else
 					#pragma multi_compile_fragment _ _WRITE_RENDERING_LAYERS
 				#endif
-				#pragma multi_compile _ _FORWARD_PLUS
+				#pragma multi_compile _ _CLUSTER_LIGHT_LOOP
 			#endif
 
 			#if UNITY_VERSION >= 202310
@@ -672,7 +672,7 @@ Shader "MK/Toon/URP/Particles/Simple + Refraction"
 			#endif
 
 			#if UNITY_VERSION >= 202220
-				#pragma multi_compile _ _FORWARD_PLUS
+				#pragma multi_compile _ _CLUSTER_LIGHT_LOOP
 				#if UNITY_VERSION >= 202310
 					#include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
 				#else
@@ -795,7 +795,7 @@ Shader "MK/Toon/URP/Particles/Simple + Refraction"
 			#endif
 
 			#if UNITY_VERSION >= 202220
-				#pragma multi_compile _ _FORWARD_PLUS
+				#pragma multi_compile _ _CLUSTER_LIGHT_LOOP
 				#if UNITY_VERSION >= 202310
 					#include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
 				#else
