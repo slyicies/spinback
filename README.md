@@ -38,15 +38,15 @@
 | **Look / Move Camera** | Mouse / Trackpad | `Mouse` or `W` `A` `S` `D` (`Tab` to toggle) |
 | **Zoom In / Out** | `TEMPO_FADER_1` / `TEMPO_FADER_2` | `Up Arrow` / `Down Arrow` |
 | **Scrub / Rewind Timeline** | `JOG_ROLL_1/2`, `JOG_BUTTON_ROLL_1/2` | `Mouse Scroll Wheel` |
-| **Hold / Pause Timeline** | `JOG_BUTTON_1` / `JOG_BUTTON_2` | — *(MIDI only)* |
-| **Tune Audio Frequency** | `GAIN_POT_1` / `GAIN_POT_2` | — *(MIDI only)* |
+| **Hold / Pause Timeline** | `JOG_BUTTON_1` / `JOG_BUTTON_2` | Hold `Right Click` or `Shift` |
+| **Tune Audio Frequency** | `GAIN_POT_1` / `GAIN_POT_2` | `Left Arrow` / `Right Arrow` |
 | **Interact / Collect Clue** | `BUTTON_2_CUE_1` / `BUTTON_2_ROLL_1` | `E` |
 | **Toggle Investigation Report** | `BUTTON_1_CUE_1` / `BUTTON_1_ROLL_1` / `BROWSER_BUTTON` | `I` |
 | **Switch Time Period / Checkpoint** | Configured `MidiBind` triggers | `Space` |
 | **Pause Menu** | Configured `MidiBind` triggers | `Escape` + Mouse / `Submit` |
-| **Skip Cinematic** | `IN_BUTTON_LONG_PRESS_1/2` | — *(auto-advances on end)* |
+| **Skip Cinematic** | `IN_BUTTON_LONG_PRESS_1/2` | Hold `Space` or `Enter` |
 
-> **Note:** Core gameplay is designed around a physical DJ MIDI controller. Most navigation and UI interactions also provide keyboard/mouse fallbacks for quick testing.
+> **Automatic Fallback:** When no physical MIDI controller is detected (`MidiBinding.IsMidiConnected == false`), `KeyboardMidiFallback` automatically activates so the entire game — including audio frequency tuning, timeline hold/pause, onboarding tooltips, and cinematic skipping — is 100% playable with keyboard & mouse. Plugging in a MIDI turntable seamlessly switches back to hardware input.
 
 ---
 
