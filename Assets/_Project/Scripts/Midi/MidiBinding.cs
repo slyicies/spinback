@@ -78,6 +78,7 @@ public class MidiBinding : MonoBehaviour
             return;
         }
         Instance = this;
+        transform.SetParent(null);
         DontDestroyOnLoad(gameObject);
 
         config.Initialize();

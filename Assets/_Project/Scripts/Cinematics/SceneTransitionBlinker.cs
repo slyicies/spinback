@@ -104,12 +104,11 @@ namespace Cinematics
                     if (source != null && source.outputAudioMixerGroup != null)
                     {
                         _masterMixer = source.outputAudioMixerGroup.audioMixer;
-                        if (_masterMixer != null)
+                        if (_masterMixer != null && _masterMixer.GetFloat(volumeParameterName, out _originalMixerVolume))
                         {
-                            // Stocker la valeur de volume originale
-                            _masterMixer.GetFloat(volumeParameterName, out _originalMixerVolume);
                             return;
                         }
+                        _masterMixer = null;
                     }
                 }
             }
@@ -121,12 +120,11 @@ namespace Cinematics
                 if (source.outputAudioMixerGroup != null)
                 {
                     _masterMixer = source.outputAudioMixerGroup.audioMixer;
-                    if (_masterMixer != null)
+                    if (_masterMixer != null && _masterMixer.GetFloat(volumeParameterName, out _originalMixerVolume))
                     {
-                        // Stocker la valeur de volume originale
-                        _masterMixer.GetFloat(volumeParameterName, out _originalMixerVolume);
                         return;
                     }
+                    _masterMixer = null;
                 }
             }
             
@@ -136,9 +134,11 @@ namespace Cinematics
             {
                 if (mixer.name.Contains(masterMixerName))
                 {
-                    _masterMixer = mixer;
-                    _masterMixer.GetFloat(volumeParameterName, out _originalMixerVolume);
-                    return;
+                    if (mixer.GetFloat(volumeParameterName, out _originalMixerVolume))
+                    {
+                        _masterMixer = mixer;
+                        return;
+                    }
                 }
             }
             

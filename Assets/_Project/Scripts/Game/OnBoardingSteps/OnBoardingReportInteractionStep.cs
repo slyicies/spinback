@@ -28,7 +28,7 @@ public class OnBoardingReportInteractionStep : OnBoardingStep
     public override void Hide()
     {
         reportUI.CanCloseReport(true);
-        validateButton.onClick.RemoveListener(manager.NextStep);
+        validateButton.onClick.RemoveListener(OnButtonClicked);
         TooltipActivator.Instance.UnsubscribeFromDeactivation(TooltipType.ValidateReport, TooltipDisabled);
     }
 }

@@ -35,6 +35,7 @@ namespace Game
             else
             {
                 Instance = this;
+                transform.SetParent(null);
                 DontDestroyOnLoad(this.gameObject);
             }
         }
