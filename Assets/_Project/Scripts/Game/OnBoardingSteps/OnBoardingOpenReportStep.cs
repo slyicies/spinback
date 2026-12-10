@@ -1,6 +1,5 @@
 
 using UI.Report;
-using UnityEditor;
 
 public class OnBoardingOpenReportStep : OnBoardingStep
 {
