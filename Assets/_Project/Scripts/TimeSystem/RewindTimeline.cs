@@ -68,6 +68,11 @@ public class RewindTimeline : MonoBehaviour
 
     private void HandleMouseScroll()
     {
+        // Shift + Molette = potentiomètre audio, Ctrl + Molette = zoom caméra
+        if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift) ||
+            Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl))
+            return;
+
         float scroll = Input.GetAxis("Mouse ScrollWheel");
 
         if (Mathf.Abs(scroll) > 0.001f)

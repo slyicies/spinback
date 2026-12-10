@@ -76,13 +76,20 @@ public class CameraZoom : MonoBehaviour
 
     void HandleZoom()
     {
-        // Flèche haut = zoom avant = FOV diminue
-        if (Input.GetKey(KeyCode.UpArrow))
+        // Zoom avant = FOV diminue (Flèche Haut, F, ou Ctrl + Molette haut)
+        if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.F))
             targetZoom -= zoomStep * Time.deltaTime;
 
-        // Flèche bas = zoom arrière = FOV augmente
-        if (Input.GetKey(KeyCode.DownArrow))
+        // Zoom arrière = FOV augmente (Flèche Bas, C, ou Ctrl + Molette bas)
+        if (Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.C))
             targetZoom += zoomStep * Time.deltaTime;
+
+        if (Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl))
+        {
+            float scroll = Input.GetAxis("Mouse ScrollWheel");
+            if (Mathf.Abs(scroll) > 0.001f)
+                targetZoom -= scroll * zoomStep * 0.6f;
+        }
 
         targetZoom = Mathf.Clamp(targetZoom, minZoom, maxZoom);
         currentZoom = Mathf.Lerp(currentZoom, targetZoom, speed * Time.deltaTime);

@@ -28,7 +28,7 @@ public class CursorManager : MonoBehaviour
 
     [Header("Paramètres par défaut")]
     [SerializeField] private bool hideCursorOnStart = true;
-    [SerializeField] private KeyCode toggleCursorKey = KeyCode.Tab;
+    [SerializeField] private KeyCode toggleCursorKey = KeyCode.F1;
     [SerializeField] private KeyCode showCursorKey = KeyCode.Escape;
     [SerializeField] private bool hideOnClick = true;
 

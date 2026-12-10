@@ -1018,7 +1018,7 @@ MonoBehaviour:
   maxY: 30
   useMouseControl: 1
   hideCursorInMouseMode: 0
-  toggleMouseControlKey: 9
+  toggleMouseControlKey: 282
 --- !u!114 &330585549
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3238,7 +3238,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hideCursorOnStart: 1
-  toggleCursorKey: 9
+  toggleCursorKey: 282
   showCursorKey: 27
   hideOnClick: 1
 --- !u!1 &1656042204

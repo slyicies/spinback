@@ -1423,7 +1423,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hideCursorOnStart: 0
-  toggleCursorKey: 9
+  toggleCursorKey: 282
   showCursorKey: 27
   hideOnClick: 0
 --- !u!1001 &1667547220

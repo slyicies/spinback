@@ -3,8 +3,8 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Automatically provides full keyboard &amp; mouse controls for all MIDI-bound gameplay mechanics
-/// whenever no physical MIDI controller (turntable) is detected.
+/// Automatically provides ergonomic keyboard &amp; mouse controls (AZERTY/QWERTY friendly)
+/// for all MIDI-bound gameplay mechanics whenever no physical MIDI controller is detected.
 /// </summary>
 public class KeyboardMidiFallback : MonoBehaviour
 {
@@ -12,10 +12,10 @@ public class KeyboardMidiFallback : MonoBehaviour
     [SerializeField] private KeyCode potDecreaseKey = KeyCode.LeftArrow;
     [SerializeField] private KeyCode potIncreaseKey = KeyCode.RightArrow;
     [SerializeField] private float potentiometerSpeed = 0.45f;
+    [SerializeField] private float potentiometerScrollSensitivity = 0.35f;
 
     [Header("Timeline Hold / Pause (JOG_BUTTON_1)")]
-    [SerializeField] private KeyCode jogHoldKey = KeyCode.LeftShift;
-    [SerializeField] private KeyCode jogHoldAltKey = KeyCode.RightShift;
+    [SerializeField] private KeyCode jogHoldAltKey = KeyCode.LeftAlt;
     [SerializeField] private bool allowRightClickJogHold = true;
 
     [Header("Cinematic Skip (IN_BUTTON_LONG_PRESS_1)")]
@@ -81,6 +81,14 @@ public class KeyboardMidiFallback : MonoBehaviour
         if (Input.GetKey(potIncreaseKey))
             delta += potentiometerSpeed * Time.unscaledDeltaTime;
 
+        // Shift + Mouse Scroll Wheel acts like turning a physical potentiometer knob
+        if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
+        {
+            float scroll = Input.GetAxis("Mouse ScrollWheel");
+            if (Mathf.Abs(scroll) > 0.001f)
+                delta += scroll * potentiometerScrollSensitivity;
+        }
+
         if (!Mathf.Approximately(delta, 0f))
         {
             float nextValue = Mathf.Clamp01(_potentiometerValue + delta);
@@ -94,8 +102,7 @@ public class KeyboardMidiFallback : MonoBehaviour
 
     private void HandleJogHold(MidiBinding midi)
     {
-        bool wantsHold = Input.GetKey(jogHoldKey)
-                         || Input.GetKey(jogHoldAltKey)
+        bool wantsHold = Input.GetKey(jogHoldAltKey)
                          || (allowRightClickJogHold && Input.GetMouseButton(1));
 
         if (wantsHold && !_isHoldingJog)
@@ -126,11 +133,21 @@ public class KeyboardMidiFallback : MonoBehaviour
         if (tooltips == null)
             return;
 
-        if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.DownArrow))
-            tooltips.DisableTooltip(TooltipType.Slider);
+        bool shiftHeld = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+        bool ctrlHeld = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
+        float scroll = Input.GetAxis("Mouse ScrollWheel");
 
-        if (Mathf.Abs(Input.GetAxis("Mouse ScrollWheel")) > 0.001f)
+        if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.DownArrow) ||
+            Input.GetKey(KeyCode.F) || Input.GetKey(KeyCode.C) ||
+            (ctrlHeld && Mathf.Abs(scroll) > 0.001f))
+        {
+            tooltips.DisableTooltip(TooltipType.Slider);
+        }
+
+        if (!shiftHeld && !ctrlHeld && Mathf.Abs(scroll) > 0.001f)
+        {
             tooltips.DisableTooltip(TooltipType.JogWheel);
+        }
     }
 
     private void HandleCinematicSkip(MidiBinding midi)

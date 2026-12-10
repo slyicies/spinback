@@ -16,7 +16,7 @@ public class SmoothCameraFollow : MonoBehaviour
     [Header("Contrôle")]
     [SerializeField] private bool useMouseControl = false;
     [SerializeField] private bool hideCursorInMouseMode = true;
-    [SerializeField] private KeyCode toggleMouseControlKey = KeyCode.Tab;
+    [SerializeField] private KeyCode toggleMouseControlKey = KeyCode.F1;
 
     private Vector2 currentRotation;
     private Vector2 targetRotation;
@@ -79,12 +79,12 @@ public class SmoothCameraFollow : MonoBehaviour
             targetRotation.y -= mouseY;
         }
 
-        // Utiliser le clavier pour la rotation dans tous les cas
-        if (Input.GetKey(KeyCode.A))
+        // Utiliser le clavier pour la rotation dans tous les cas (AZERTY ZQSD + QWERTY WASD)
+        if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.Q))
             targetRotation.x -= keyboardRotationSpeed * Time.deltaTime;
         if (Input.GetKey(KeyCode.D))
             targetRotation.x += keyboardRotationSpeed * Time.deltaTime;
-        if (Input.GetKey(KeyCode.W))
+        if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.Z))
             targetRotation.y -= keyboardRotationSpeed * Time.deltaTime;
         if (Input.GetKey(KeyCode.S))
             targetRotation.y += keyboardRotationSpeed * Time.deltaTime;

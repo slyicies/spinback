@@ -59,7 +59,7 @@ namespace Object.InvestigationReport
 
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.I))
+            if (Input.GetKeyDown(KeyCode.Tab) || Input.GetKeyDown(KeyCode.R) || Input.GetKeyDown(KeyCode.I))
                 DisplayReport();
 
             if (isShowing && !detectableGameObject.isLookingAt)
