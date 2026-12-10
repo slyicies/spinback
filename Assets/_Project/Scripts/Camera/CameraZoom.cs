@@ -31,6 +31,13 @@ public class CameraZoom : MonoBehaviour
         MidiBinding.Instance.Subscribe(MidiBind.TEMPO_FADER_2, OnMidiZoom);
     }*/
 
+    private bool _midiSubscribed = false;
+
+    private void Start()
+    {
+        TrySubscribeMidi();
+    }
+
     private void OnEnable()
     {
         speed = zoomSmoothSpeed;
@@ -38,14 +45,27 @@ public class CameraZoom : MonoBehaviour
         currentZoom = mainCamera.fieldOfView;
         targetZoom = maxZoom;
 
-        MidiBinding.Instance.Subscribe(MidiBind.TEMPO_FADER_1, OnMidiZoom);
-        MidiBinding.Instance.Subscribe(MidiBind.TEMPO_FADER_2, OnMidiZoom);
+        TrySubscribeMidi();
     }
     
     private void OnDisable()
     {
-        MidiBinding.Instance.Unsubscribe(MidiBind.TEMPO_FADER_1, OnMidiZoom);
-        MidiBinding.Instance.Unsubscribe(MidiBind.TEMPO_FADER_2, OnMidiZoom);
+        if (_midiSubscribed && MidiBinding.Instance != null)
+        {
+            MidiBinding.Instance.Unsubscribe(MidiBind.TEMPO_FADER_1, OnMidiZoom);
+            MidiBinding.Instance.Unsubscribe(MidiBind.TEMPO_FADER_2, OnMidiZoom);
+            _midiSubscribed = false;
+        }
+    }
+
+    private void TrySubscribeMidi()
+    {
+        if (_midiSubscribed || MidiBinding.Instance == null)
+            return;
+
+        MidiBinding.Instance.Subscribe(MidiBind.TEMPO_FADER_1, OnMidiZoom);
+        MidiBinding.Instance.Subscribe(MidiBind.TEMPO_FADER_2, OnMidiZoom);
+        _midiSubscribed = true;
     }
 
     void Update()
