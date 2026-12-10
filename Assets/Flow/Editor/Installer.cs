@@ -366,11 +366,19 @@ namespace VolFx.Editor
         }
         
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Performance", "CA1812")]
+#if UNITY_6000_5_OR_NEWER
+        private class CreateUniversalPipelineAsset : AssetCreationEndAction
+        {
+            public Action<UniversalRenderPipelineAsset> _onComplete;
+            
+            public override void Action(EntityId instanceId, string pathName, string resourceFile)
+#else
         private class CreateUniversalPipelineAsset : EndNameEditAction
         {
             public Action<UniversalRenderPipelineAsset> _onComplete;
             
             public override void Action(int instanceId, string pathName, string resourceFile)
+#endif
             {
                 
                 Debug.Log(pathName);

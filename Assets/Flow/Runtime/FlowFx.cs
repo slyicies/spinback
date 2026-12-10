@@ -149,6 +149,7 @@ namespace VolFx
                 _callApi.Blit(data._buffer, data._camera);
             }
             
+#if !UNITY_6000_4_OR_NEWER
             [Obsolete("This rendering path is for compatibility mode only (when Render Graph is disabled). Use Render Graph API instead.", false)]
             public override void Execute(ScriptableRenderContext context, ref RenderingData renderingData)
             {
@@ -195,6 +196,7 @@ namespace VolFx
 #endif
                 }
             }
+#endif
 #endif
             
 #if UNITY_LEGACY
