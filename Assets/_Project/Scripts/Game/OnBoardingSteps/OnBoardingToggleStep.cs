@@ -15,7 +15,15 @@ public class OnBoardingToggleStep : OnBoardingStep
 
     public override void Show()
     {
-        button = carousel.GetComponentInChildren<SwitchHandler>().GetComponent<Button>();
+        var switchHandler = carousel != null ? carousel.GetComponentInChildren<SwitchHandler>(true) : null;
+        button = switchHandler != null ? switchHandler.GetComponent<Button>() : null;
+
+        if (button == null)
+        {
+            Debug.LogWarning("[OnBoardingToggleStep] No SwitchHandler/Button found in carousel, advancing to next step.");
+            manager.NextStep();
+            return;
+        }
 
         TooltipActivator.Instance.EnableTooltip(TooltipType.ToggleClue);
         TooltipActivator.Instance.EnableTooltip(TooltipType.ToggleClick);
@@ -37,7 +45,8 @@ public class OnBoardingToggleStep : OnBoardingStep
 
     public override void Hide()
     {
-        button.onClick.RemoveListener(OnToggleChanged);
+        if (button != null)
+            button.onClick.RemoveListener(OnToggleChanged);
         TooltipActivator.Instance.UnsubscribeFromDeactivation(TooltipType.ToggleClick, TooltipDisabled);
     }
 }

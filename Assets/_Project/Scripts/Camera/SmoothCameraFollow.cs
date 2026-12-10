@@ -79,12 +79,12 @@ public class SmoothCameraFollow : MonoBehaviour
             targetRotation.y -= mouseY;
         }
 
-        // Utiliser le clavier pour la rotation dans tous les cas (AZERTY ZQSD + QWERTY WASD)
-        if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.Q))
+        // Unity KeyCode W/A/S/D suit les positions physiques (ZQSD sur AZERTY = WASD sur QWERTY)
+        if (Input.GetKey(KeyCode.A))
             targetRotation.x -= keyboardRotationSpeed * Time.deltaTime;
         if (Input.GetKey(KeyCode.D))
             targetRotation.x += keyboardRotationSpeed * Time.deltaTime;
-        if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.Z))
+        if (Input.GetKey(KeyCode.W))
             targetRotation.y -= keyboardRotationSpeed * Time.deltaTime;
         if (Input.GetKey(KeyCode.S))
             targetRotation.y += keyboardRotationSpeed * Time.deltaTime;
