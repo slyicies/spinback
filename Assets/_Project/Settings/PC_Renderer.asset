@@ -59,8 +59,8 @@ MonoBehaviour:
   m_RendererFeatures:
   - {fileID: 7833122117494664109}
   - {fileID: 1610556804763680416}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 5495301209964311185}
+  - {fileID: 6357946775735917005}
   - {fileID: 1715208544256293259}
   m_RendererFeatureMap: ad6b866f10d7b46ca0fe867ee1d859169172b2c9553b434ccd59941ce8f63b588b791c5c15a5cd17l
   xrSystemData: {fileID: 0}

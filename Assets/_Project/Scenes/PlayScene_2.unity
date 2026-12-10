@@ -1265,7 +1265,7 @@ PrefabInstance:
       objectReference: {fileID: 305169356}
     - target: {fileID: 5624796500347255886, guid: 5e2b0d7876ddee443967f69a9e8c0025, type: 3}
       propertyPath: changeSceneKey
-      value: 9
+      value: 32
       objectReference: {fileID: 0}
     - target: {fileID: 5624796500347255886, guid: 5e2b0d7876ddee443967f69a9e8c0025, type: 3}
       propertyPath: targetSceneName

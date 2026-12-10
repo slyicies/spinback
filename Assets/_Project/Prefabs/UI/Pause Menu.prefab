@@ -321,7 +321,7 @@ MonoBehaviour:
   menuCenter: {fileID: 9155834919579225837}
   menuRadius: 450
   animationDuration: 0.3
-  toggleKey: 32
+  toggleKey: 27
   midiBindings: 32000000
   closeMenuOnSelection: 1
   startAngle: -60

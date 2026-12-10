@@ -94,7 +94,7 @@ MonoBehaviour:
   arrowImage: {fileID: 5659075604556666464}
   targetSceneName: PlayScene_2
   useVideoTransition: 1
-  changeSceneKey: 9
+  changeSceneKey: 32
   confirmationTimeWindow: 5
   startAtZeroDegrees: 1
   delayBeforeSceneChange: 0.5
