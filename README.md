@@ -33,15 +33,15 @@
 
 ## Controls
 
-| Action | DJ MIDI Controller | Keyboard / Mouse |
+| Action | DJ MIDI Controller | Keyboard / Mouse (AZERTY & QWERTY) |
 | :--- | :--- | :--- |
-| **Look / Move Camera** | Mouse / Trackpad | `Mouse` or `W` `A` `S` `D` (`Tab` to toggle) |
-| **Zoom In / Out** | `TEMPO_FADER_1` / `TEMPO_FADER_2` | `Up Arrow` / `Down Arrow` |
+| **Look / Move Camera** | Mouse / Trackpad | `Mouse` or `Z Q S D` / `W A S D` (`F1` to toggle cursor) |
+| **Zoom In / Out** | `TEMPO_FADER_1` / `TEMPO_FADER_2` | `Ctrl + Mouse Wheel`, `F` / `C`, or `Up` / `Down Arrow` |
 | **Scrub / Rewind Timeline** | `JOG_ROLL_1/2`, `JOG_BUTTON_ROLL_1/2` | `Mouse Scroll Wheel` |
-| **Hold / Pause Timeline** | `JOG_BUTTON_1` / `JOG_BUTTON_2` | Hold `Right Click` or `Shift` |
-| **Tune Audio Frequency** | `GAIN_POT_1` / `GAIN_POT_2` | `Left Arrow` / `Right Arrow` |
+| **Hold / Pause Timeline** | `JOG_BUTTON_1` / `JOG_BUTTON_2` | Hold `Right Click` or `Alt` |
+| **Tune Audio Frequency** | `GAIN_POT_1` / `GAIN_POT_2` | `Shift + Mouse Wheel` or `Left` / `Right Arrow` |
 | **Interact / Collect Clue** | `BUTTON_2_CUE_1` / `BUTTON_2_ROLL_1` | `E` |
-| **Toggle Investigation Report** | `BUTTON_1_CUE_1` / `BUTTON_1_ROLL_1` / `BROWSER_BUTTON` | `I` |
+| **Toggle Investigation Report** | `BUTTON_1_CUE_1` / `BUTTON_1_ROLL_1` / `BROWSER_BUTTON` | `Tab` (or `R` / `I`) |
 | **Switch Time Period / Checkpoint** | Configured `MidiBind` triggers | `Space` |
 | **Pause Menu** | Configured `MidiBind` triggers | `Escape` + Mouse / `Submit` |
 | **Skip Cinematic** | `IN_BUTTON_LONG_PRESS_1/2` | Hold `Space` or `Enter` |
