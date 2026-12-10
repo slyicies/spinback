@@ -9,6 +9,9 @@ public class MidiInputCallback : MonoBehaviour
 {
     List<MidiDevice> _midiDevices = new();
 
+    public bool HasConnectedMidiDevice => _midiDevices.Count > 0;
+    public event Action<bool> OnMidiConnectionChanged;
+
     public event Action<MidiNoteControl, float> OnNoteOn;
     public event Action<MidiNoteControl> OnNoteOff;
     public event Action<MidiNoteControl, float> OnAftertouch;
@@ -56,11 +59,27 @@ public class MidiInputCallback : MonoBehaviour
         var midiDevice = device as MidiDevice;
         if (midiDevice == null) return;
 
-        ConnectMidiDevice(midiDevice);
+        switch (change)
+        {
+            case InputDeviceChange.Added:
+            case InputDeviceChange.Reconnected:
+            case InputDeviceChange.Enabled:
+                ConnectMidiDevice(midiDevice);
+                break;
+            case InputDeviceChange.Removed:
+            case InputDeviceChange.Disconnected:
+            case InputDeviceChange.Disabled:
+                DisconnectMidiDevice(midiDevice);
+                break;
+        }
     }
 
     void ConnectMidiDevice(MidiDevice midiDevice)
     {
+        if (_midiDevices.Contains(midiDevice)) return;
+
+        bool wasConnected = HasConnectedMidiDevice;
+
         midiDevice.onWillNoteOn += OnWillNoteOn;
         midiDevice.onWillNoteOff += OnWillNoteOff;
         midiDevice.onWillAftertouch += OnWillAftertouch;
@@ -69,10 +88,29 @@ public class MidiInputCallback : MonoBehaviour
         midiDevice.onWillPitchBend += OnWillPitchBend;
 
         _midiDevices.Add(midiDevice);
+
+        if (!wasConnected && HasConnectedMidiDevice)
+            OnMidiConnectionChanged?.Invoke(true);
+    }
+
+    void DisconnectMidiDevice(MidiDevice midiDevice)
+    {
+        if (!_midiDevices.Remove(midiDevice)) return;
+
+        midiDevice.onWillNoteOn -= OnWillNoteOn;
+        midiDevice.onWillNoteOff -= OnWillNoteOff;
+        midiDevice.onWillAftertouch -= OnWillAftertouch;
+        midiDevice.onWillControlChange -= OnWillControlChange;
+        midiDevice.onWillChannelPressure -= OnWillChannelPressure;
+        midiDevice.onWillPitchBend -= OnWillPitchBend;
+
+        if (!HasConnectedMidiDevice)
+            OnMidiConnectionChanged?.Invoke(false);
     }
 
     void DisconnectAllDevices()
     {
+        bool wasConnected = HasConnectedMidiDevice;
         foreach (var midiDevice in _midiDevices)
         {
             midiDevice.onWillNoteOn -= OnWillNoteOn;
@@ -83,5 +121,8 @@ public class MidiInputCallback : MonoBehaviour
             midiDevice.onWillPitchBend -= OnWillPitchBend;
         }
         _midiDevices.Clear();
+
+        if (wasConnected)
+            OnMidiConnectionChanged?.Invoke(false);
     }
 }

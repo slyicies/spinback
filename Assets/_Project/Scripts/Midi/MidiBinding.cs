@@ -12,6 +12,8 @@ public class MidiBinding : MonoBehaviour
     private MidiInputCallback _inputCallback;
     private Dictionary<MidiBind, Action<float>> _listeners = new();
 
+    public bool IsMidiConnected => _inputCallback != null && _inputCallback.HasConnectedMidiDevice;
+
     void OnWillNoteOn(MidiNoteControl note, float velocity)
     {
         Handle(MidiBindingConfig.MidiEventType.Note, note.noteNumber, note.channel, velocity);
@@ -80,12 +82,27 @@ public class MidiBinding : MonoBehaviour
 
         config.Initialize();
         _inputCallback = GetComponent<MidiInputCallback>();
+
+        if (GetComponent<KeyboardMidiFallback>() == null)
+            gameObject.AddComponent<KeyboardMidiFallback>();
     }
 
     private void Handle(MidiBindingConfig.MidiEventType type, int number, int channel, float value)
     {
-        if (config.TryGetBind(type, number, channel, out var bind) &&
-            _listeners.TryGetValue(bind, out var callback))
+        if (config.TryGetBind(type, number, channel, out var bind))
+        {
+            InvokeBind(bind, value);
+        }
+    }
+
+    public void SimulateBind(MidiBind bind, float value)
+    {
+        InvokeBind(bind, value);
+    }
+
+    private void InvokeBind(MidiBind bind, float value)
+    {
+        if (_listeners.TryGetValue(bind, out var callback) && callback != null)
         {
             foreach (var del in callback.GetInvocationList())
             {
