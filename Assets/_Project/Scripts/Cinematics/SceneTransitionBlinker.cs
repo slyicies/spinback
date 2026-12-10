@@ -101,14 +101,10 @@ namespace Cinematics
                 foreach (AudioListener listener in listeners)
                 {
                     AudioSource source = listener.GetComponent<AudioSource>();
-                    if (source != null && source.outputAudioMixerGroup != null)
+                    if (source != null && source.outputAudioMixerGroup != null &&
+                        TryBindMasterMixer(source.outputAudioMixerGroup.audioMixer))
                     {
-                        _masterMixer = source.outputAudioMixerGroup.audioMixer;
-                        if (_masterMixer != null && _masterMixer.GetFloat(volumeParameterName, out _originalMixerVolume))
-                        {
-                            return;
-                        }
-                        _masterMixer = null;
+                        return;
                     }
                 }
             }
@@ -117,14 +113,10 @@ namespace Cinematics
             AudioSource[] sources = FindObjectsOfType<AudioSource>();
             foreach (AudioSource source in sources)
             {
-                if (source.outputAudioMixerGroup != null)
+                if (source.outputAudioMixerGroup != null &&
+                    TryBindMasterMixer(source.outputAudioMixerGroup.audioMixer))
                 {
-                    _masterMixer = source.outputAudioMixerGroup.audioMixer;
-                    if (_masterMixer != null && _masterMixer.GetFloat(volumeParameterName, out _originalMixerVolume))
-                    {
-                        return;
-                    }
-                    _masterMixer = null;
+                    return;
                 }
             }
             
@@ -132,17 +124,21 @@ namespace Cinematics
             AudioMixer[] mixers = Resources.FindObjectsOfTypeAll<AudioMixer>();
             foreach (AudioMixer mixer in mixers)
             {
-                if (mixer.name.Contains(masterMixerName))
-                {
-                    if (mixer.GetFloat(volumeParameterName, out _originalMixerVolume))
-                    {
-                        _masterMixer = mixer;
-                        return;
-                    }
-                }
+                if (mixer.name.Contains(masterMixerName) && TryBindMasterMixer(mixer))
+                    return;
             }
-            
-            Debug.LogWarning("Aucun AudioMixer trouvé dans la scène. Le fade audio utilisera uniquement les AudioSources.");
+        }
+
+        private bool TryBindMasterMixer(AudioMixer candidate)
+        {
+            if (candidate == null) return false;
+            if (!candidate.GetFloat(volumeParameterName, out float currentDb)) return false;
+
+            _masterMixer = candidate;
+            // Ne jamais écraser le volume d'origine par -80 dB si un fade out vient d'avoir lieu
+            if (currentDb > -70f)
+                _originalMixerVolume = currentDb;
+            return true;
         }
 
         private void InitPanelPositions()
@@ -596,7 +592,7 @@ namespace Cinematics
             
             while (timer < audioFadeDuration)
             {
-                timer += Time.deltaTime;
+                timer += Time.unscaledDeltaTime;
                 float t = Mathf.Clamp01(timer / audioFadeDuration);
                 
                 // Fade du mixer si disponible
@@ -668,7 +664,7 @@ namespace Cinematics
             
             while (timer < audioFadeDuration)
             {
-                timer += Time.deltaTime;
+                timer += Time.unscaledDeltaTime;
                 float t = Mathf.Clamp01(timer / audioFadeDuration);
                 
                 // Fade du mixer si disponible

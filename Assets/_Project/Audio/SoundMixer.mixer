@@ -88,6 +88,8 @@ AudioMixerController:
   m_EnableSuspend: 1
   m_UpdateMode: 0
   m_ExposedParameters:
+  - guid: 491a15b1f018744e08dbaede4886f512
+    name: Master
   - guid: 6939fa749b41245ff98ea9f681398616
     name: ConversationsLowPass
   - guid: cfa029134838044939c3d9979e04280c
